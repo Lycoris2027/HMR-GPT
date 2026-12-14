@@ -62,6 +62,12 @@
           <button data-time="109"><small>01:49</small>Extreme poses</button>
         </div>
       </div>
+      <figure id="fig-examples">
+        <a class="zoom" href="assets/examples.webp" aria-label="Enlarge figure 1, Motion refinement in the wild">
+          <img src="assets/examples.webp" width="2450" height="1565" loading="lazy" alt="Pairs skating, a front flip, boxing and barrel surfing">
+        </a>
+        <figcaption><strong>Figure 1 · Motion refinement in the wild</strong>The examples follow two skaters through a turn, a gymnast through a front flip, both boxers during a knockdown and a surfer behind a wave.</figcaption>
+      </figure>
     </section>
     <section id="method" class="tinted">
       <div class="contain section">
@@ -69,24 +75,38 @@
           <h2>Method</h2>
           <p>The agent checks identity, pose, trajectory and support against the video. A geometric solver adjusts the selected parameters. The agent tests the new motion on held-out frames and revisits edits that conflict with the scene.</p>
         </div>
-        <a class="zoom" href="assets/method.webp" aria-label="Enlarge the method diagram">
-          <img src="assets/method.webp" loading="lazy" alt="The agent uses observations of two skaters to plan local and global edits, then checks candidate motions against the video.">
-        </a>
+        <figure id="fig-method">
+          <a class="zoom" href="assets/method.webp" aria-label="Enlarge figure 2, How HMR-GPT works">
+            <img src="assets/method.webp" width="2450" height="1124" loading="lazy" alt="The HMR-GPT observation, refinement and verification process">
+          </a>
+          <figcaption><strong>Figure 2 · How HMR-GPT works</strong>The agent selects joints and time intervals to edit, then checks the proposed motion against image landmarks, projected joints and contact.</figcaption>
+        </figure>
       </div>
     </section>
     <section id="results" class="contain section">
       <h2>Results</h2>
-      <div class="tabs" aria-label="Motion comparisons">
-        <button data-figure="examples" aria-pressed="true">Highlights</button>
-        <button data-figure="occlusion" aria-pressed="false">Occlusion</button>
-        <button data-figure="motion" aria-pressed="false">World trajectories</button>
-        <button data-figure="webster" aria-pressed="false">Front flip</button>
+      <div class="figure-links">
+        <a href="#fig-occlusion">Occlusion</a>
+        <a href="#fig-webster">Front flip</a>
+        <a href="#fig-motion">World trajectories</a>
       </div>
-      <figure>
-        <a class="zoom" href="assets/examples.webp" aria-label="Enlarge the selected comparison">
-          <img src="assets/examples.webp" loading="lazy" alt="Original and refined human motion for pairs skating, a front flip, boxing and barrel surfing.">
+      <figure id="fig-occlusion">
+        <a class="zoom" href="assets/occlusion.webp" aria-label="Enlarge figure 3, Four types of occlusion">
+          <img src="assets/occlusion.webp" width="2450" height="1632" loading="lazy" alt="Baseline and refined poses under four visibility conditions">
         </a>
-        <figcaption aria-live="polite">Follow both skaters around the turn, then compare the reconstructed poses during a flip, a knockdown and a breaking wave.</figcaption>
+        <figcaption><strong>Figure 3 · Four types of occlusion</strong>The four comparisons show self-occlusion, overlap between people, occlusion by an object and a person moving partly out of frame.</figcaption>
+      </figure>
+      <figure id="fig-webster">
+        <a class="zoom" href="assets/webster.webp" aria-label="Enlarge figure 4, The Webster front flip">
+          <img src="assets/webster.webp" width="2450" height="1123" loading="lazy" alt="A front flip from approach through hand support to recovery">
+        </a>
+        <figcaption><strong>Figure 4 · The Webster front flip</strong>The top row shows the poses overlaid on the video. The world-space views below show how the body turns upside down and the hand meets the ground.</figcaption>
+      </figure>
+      <figure id="fig-motion">
+        <a class="zoom" href="assets/motion.webp" aria-label="Enlarge figure 5, World trajectories and complex motion">
+          <img src="assets/motion.webp" width="2450" height="1489" loading="lazy" alt="Overhead paths and 3D motion for four EMDB-2 sequences, consecutive backflips and a platform dive">
+        </a>
+        <figcaption><strong>Figure 5 · World trajectories and complex motion</strong>The first four panels compare walking, skateboarding, a football warm-up and slalom running. The last two show 11 consecutive backflips and a dive from a 10 m platform.</figcaption>
       </figure>
     </section>
     <section id="citation" class="tinted">

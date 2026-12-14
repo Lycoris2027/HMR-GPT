@@ -22,25 +22,6 @@ function highlightChapter() {
 video.addEventListener('timeupdate', highlightChapter);
 highlightChapter();
 
-const figures = {
-  examples: document.querySelector('figcaption').textContent,
-  occlusion: 'Compare the raised hand, the dancers’ overlapping arms, the boxer behind the ropes and the surfer partly outside the frame.',
-  motion: 'The overhead views show how far the person travels. The panels below each clip show the same movement in 3D, including the return path and changes in height.',
-  webster: 'The five columns follow a front flip from approach to recovery. Look at the hand near the ground and the orientation of the torso during inversion.'
-};
-const tabs = document.querySelectorAll('[data-figure]');
-const comparison = document.querySelector('figure a');
-for (const tab of tabs) {
-  tab.addEventListener('click', () => {
-    const name = tab.dataset.figure;
-    for (const item of tabs) item.setAttribute('aria-pressed', String(item === tab));
-    comparison.href = 'assets/' + name + '.webp';
-    const img = comparison.querySelector('img');
-    img.src = comparison.href;
-    img.alt = tab.textContent + ' comparison of raw and refined motion';
-    document.querySelector('figcaption').textContent = figures[name];
-  });
-}
 const dialog = document.querySelector('dialog');
 const viewport = dialog.querySelector('.viewport');
 const largeImage = viewport.querySelector('img');
@@ -54,6 +35,7 @@ for (const link of document.querySelectorAll('.zoom')) {
   link.addEventListener('click', event => {
     if (!dialog.showModal || event.ctrlKey || event.metaKey) return;
     event.preventDefault();
+    largeImage.alt = link.querySelector('img').alt;
     largeImage.src = link.href;
     largeImage.alt = link.querySelector('img').alt;
     dialog.showModal();
