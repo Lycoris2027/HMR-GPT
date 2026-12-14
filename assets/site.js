@@ -34,7 +34,7 @@ for (const tab of tabs) {
   tab.addEventListener('click', () => {
     const name = tab.dataset.figure;
     for (const item of tabs) item.setAttribute('aria-pressed', String(item === tab));
-    comparison.href = name + '.webp';
+    comparison.href = 'assets/' + name + '.webp';
     const img = comparison.querySelector('img');
     img.src = comparison.href;
     img.alt = tab.textContent + ' comparison of raw and refined motion';

@@ -7,11 +7,11 @@
   <meta name="description" content="Explore how HMR-GPT uses video evidence to refine human pose, world trajectories and contact in monocular motion estimates. A research project from Nanjing University.">
   <meta property="og:title" content="HMR-GPT · Agentic Human Motion Refinement from Monocular Videos">
   <meta property="og:description" content="Watch motion refinement under occlusion, camera movement and extreme poses.">
-  <meta property="og:image" content="https://lycoris2027.github.io/HMR-GPT/surfing.jpg">
+  <meta property="og:image" content="https://lycoris2027.github.io/HMR-GPT/assets/surfing.jpg">
   <meta name="theme-color" content="#0c2330">
-  <link rel="preload" href="DM-Sans.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
+  <link rel="preload" href="assets/DM-Sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
 </head>
 <body>
   <a href="#overview" class="skip">Skip to overview</a>
@@ -51,7 +51,7 @@
         </div>
       </div>
       <div id="demo">
-        <video controls playsinline preload="metadata" poster="surfing.jpg" aria-label="HMR-GPT research demonstration with English narration and on-screen captions" src="demo.mp4">
+        <video controls playsinline preload="metadata" poster="assets/surfing.jpg" aria-label="HMR-GPT research demonstration with English narration and on-screen captions" src="demo.mp4">
           <a href="demo.mp4">Download the video</a>
         </video>
         <div class="chapters" aria-label="Video chapters">
@@ -69,8 +69,8 @@
           <h2>Method</h2>
           <p>The agent checks identity, pose, trajectory and support against the video. A geometric solver adjusts the selected parameters. The agent tests the new motion on held-out frames and revisits edits that conflict with the scene.</p>
         </div>
-        <a class="zoom" href="method.webp" aria-label="Enlarge the method diagram">
-          <img src="method.webp" loading="lazy" alt="The agent uses observations of two skaters to plan local and global edits, then checks candidate motions against the video.">
+        <a class="zoom" href="assets/method.webp" aria-label="Enlarge the method diagram">
+          <img src="assets/method.webp" loading="lazy" alt="The agent uses observations of two skaters to plan local and global edits, then checks candidate motions against the video.">
         </a>
       </div>
     </section>
@@ -83,8 +83,8 @@
         <button data-figure="webster" aria-pressed="false">Front flip</button>
       </div>
       <figure>
-        <a class="zoom" href="examples.webp" aria-label="Enlarge the selected comparison">
-          <img src="examples.webp" loading="lazy" alt="Original and refined human motion for pairs skating, a front flip, boxing and barrel surfing.">
+        <a class="zoom" href="assets/examples.webp" aria-label="Enlarge the selected comparison">
+          <img src="assets/examples.webp" loading="lazy" alt="Original and refined human motion for pairs skating, a front flip, boxing and barrel surfing.">
         </a>
         <figcaption aria-live="polite">Follow both skaters around the turn, then compare the reconstructed poses during a flip, a knockdown and a breaking wave.</figcaption>
       </figure>
