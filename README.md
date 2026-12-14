@@ -43,4 +43,4 @@ The first four panels compare walking, skateboarding, a football warm-up and sla
 
 [![Barrel surfing from the HMR-GPT demonstration](assets/surfing.jpg)](https://github.com/Lycoris2027/HMR-GPT/raw/refs/heads/main/demo.mp4)
 
-[Download the narrated video (MP4, 2 min 16 s)](https://github.com/Lycoris2027/HMR-GPT/raw/refs/heads/main/demo.mp4)
+[Download the narrated video (MP4, 2 min 28 s)](https://github.com/Lycoris2027/HMR-GPT/raw/refs/heads/main/demo.mp4)

@@ -1,6 +1,26 @@
 const video = document.querySelector('video');
 const chapters = [...document.querySelectorAll('[data-time]')];
 
+const menu = document.querySelector('#menu');
+function closeMenu() {
+  menu.setAttribute('aria-expanded', 'false');
+}
+menu.addEventListener('click', () => {
+  menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
+});
+document.querySelector('#sections').addEventListener('click', closeMenu);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menu.focus();
+  }
+});
+
+const start = document.querySelector('#start');
+start.hidden = false;
+start.addEventListener('click', () => playFrom(0));
+video.addEventListener('play', () => { start.hidden = true; });
+
 function playFrom(seconds) {
   video.currentTime = seconds;
   video.play().catch(() => video.focus());
@@ -37,7 +57,6 @@ for (const link of document.querySelectorAll('.zoom')) {
     event.preventDefault();
     largeImage.alt = link.querySelector('img').alt;
     largeImage.src = link.href;
-    largeImage.alt = link.querySelector('img').alt;
     dialog.showModal();
     setZoom(false);
   });

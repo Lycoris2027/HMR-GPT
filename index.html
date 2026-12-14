@@ -8,58 +8,70 @@
   <meta property="og:title" content="HMR-GPT · Agentic Human Motion Refinement from Monocular Videos">
   <meta property="og:description" content="Watch motion refinement under occlusion, camera movement and extreme poses.">
   <meta property="og:image" content="https://lycoris2027.github.io/HMR-GPT/assets/surfing.jpg">
-  <meta name="theme-color" content="#0c2330">
+  <meta name="theme-color" content="#faf9ff">
   <link rel="preload" href="assets/DM-Sans.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/site.css">
-  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/site.css?v=2">
+  <script defer src="assets/site.js?v=2"></script>
 </head>
 <body>
   <a href="#overview" class="skip">Skip to overview</a>
   <header id="home">
     <nav class="contain" aria-label="Sections">
       <a class="brand" href="#home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Nanjing University</a>
-      <div class="links">
-        <a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a>
+      <button id="menu" aria-controls="sections" aria-expanded="false">Menu</button>
+      <div id="sections" class="links">
+        <a href="#demo">Video</a><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a>
+        <a href="https://github.com/Lycoris2027/HMR-GPT" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
-    <div class="contain hero">
-      <h1>HMR-GPT</h1>
-      <p>Agentic Human Motion Refinement<br>from Monocular Videos</p>
-      <div class="buttons">
-        <a class="paper" href="HMR-GPT.pdf" target="_blank" rel="noopener"><span class="doc" aria-hidden="true"></span>Read paper</a>
-        <a class="watch" href="#demo"><span class="play" aria-hidden="true"></span>Watch demo</a>
+    <div class="hero">
+      <div class="contain">
+        <h1>HMR-<span>GPT</span></h1>
+        <p>Agentic Human Motion Refinement<br>from Monocular Videos</p>
+        <div class="authors">
+          <span>Jiachen Zeng<sup>*</sup></span>
+          <span>Jingcheng Zheng<sup>*</sup></span>
+          <span>Linxin Zhang<sup>*</sup></span>
+          <span>Dinglong Fang</span>
+          <span>Xiao-Xiao Long<sup>†</sup></span>
+        </div>
+        <div class="notes"><span>* Equal contribution</span><span>† Corresponding author</span></div>
+        <div class="buttons">
+          <a class="watch" href="#demo"><span class="play" aria-hidden="true"></span>Watch demo <small>2:28</small></a>
+          <a class="paper" href="HMR-GPT.pdf" target="_blank" rel="noopener"><span class="doc" aria-hidden="true"></span>Read paper</a>
+        </div>
       </div>
     </div>
   </header>
   <main>
-    <div class="contain credits">
-      <div class="authors">
-        <span>Jiachen Zeng<sup>*</sup></span>
-        <span>Jingcheng Zheng<sup>*</sup></span>
-        <span>Linxin Zhang<sup>*</sup></span>
-        <span>Dinglong Fang</span>
-        <span>Xiao-Xiao Long<sup>†</sup></span>
+    <section id="demo" class="contain section" aria-labelledby="demo-title">
+      <div class="demo-head">
+        <h2 id="demo-title">Video demo</h2>
+        <a download="HMR-GPT.mp4" href="demo.mp4?v=tighter105">Download MP4 <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="notes"><span>* Equal contribution</span><span>† Corresponding author</span></div>
-    </div>
+      <div class="player">
+        <div class="screen">
+          <video controls playsinline preload="metadata" poster="assets/duet.webp" aria-label="HMR-GPT research demonstration" src="demo.mp4?v=tighter105">
+            <a href="demo.mp4?v=tighter105">Download the video</a>
+          </video>
+          <button id="start" aria-label="Play demo" hidden><span class="play" aria-hidden="true"></span></button>
+        </div>
+        <div class="chapters" role="group" aria-label="Video chapters">
+          <button data-time="0"><small>00:00</small>Introduction</button>
+          <button data-time="16"><small>00:16</small>How HMR-GPT works</button>
+          <button data-time="34"><small>00:34</small>Pose under occlusion</button>
+          <button data-time="54"><small>00:54</small>World trajectories</button>
+          <button data-time="81"><small>01:21</small>Long-range loop closure</button>
+          <button data-time="118"><small>01:58</small>Extreme poses</button>
+        </div>
+      </div>
+    </section>
     <section id="overview" class="contain section">
       <div class="intro">
         <h2>Overview</h2>
         <div>
           <p>A skater can look right in every frame while their reconstructed path barely moves across the rink. A wave can hide a surfer’s legs just as they shift their weight.</p>
           <p>HMR-GPT compares a video with an existing 3D motion estimate, identifies which joints or root parameters need attention, and chooses a time interval for each edit. It then replays candidate motions against the footage to check the result.</p>
-        </div>
-      </div>
-      <div id="demo">
-        <video controls playsinline preload="metadata" poster="assets/surfing.jpg" aria-label="HMR-GPT research demonstration with English narration and on-screen captions" src="demo.mp4">
-          <a href="demo.mp4">Download the video</a>
-        </video>
-        <div class="chapters" aria-label="Video chapters">
-          <button data-time="0"><small>00:00</small>Introduction</button>
-          <button data-time="18"><small>00:18</small>Method</button>
-          <button data-time="30"><small>00:30</small>Occlusion</button>
-          <button data-time="53"><small>00:53</small>World motion</button>
-          <button data-time="109"><small>01:49</small>Extreme poses</button>
         </div>
       </div>
       <figure id="fig-examples">
@@ -122,7 +134,7 @@
       </div>
     </section>
   </main>
-  <footer class="contain"><a href="#home">HMR-GPT</a><a download href="HMR-GPT.pdf">Download PDF</a><a download href="demo.mp4">Download video</a></footer>
+  <footer class="contain"><a href="#home">HMR-GPT</a><a download href="HMR-GPT.pdf">Download PDF</a><a download="HMR-GPT.mp4" href="demo.mp4?v=tighter105">Download video</a></footer>
   <dialog aria-label="Figure viewer">
     <div class="toolbar"><button id="size">Zoom in</button><button id="close">Close</button></div>
     <div class="viewport"><img alt=""></div>
